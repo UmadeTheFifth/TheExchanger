@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donations - theExchanger</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #000;
+            color: #fff;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            cursor: pointer;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #667eea;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 120px auto 50px;
+            padding: 0 50px;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 60px 0;
+            margin-bottom: 80px;
+            background: radial-gradient(circle at center, #667eea20 0%, transparent 70%);
+            border-radius: 30px;
+        }
+
+        .hero h1 {
+            font-size: 56px;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: #aaa;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            line-height: 1.6;
+        }
+
+        .causes-section {
+            margin-bottom: 80px;
+        }
+
+        .causes-section h2 {
+            font-size: 36px;
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .causes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .cause-card {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .cause-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(102, 126, 234, 0.5);
+        }
+
+        .cause-image {
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+        }
+
+        .cause-content {
+            padding: 30px;
+        }
+
+        .cause-content h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        .cause-content p {
+            color: #aaa;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .progress-bar {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            height: 10px;
+            margin-bottom: 15px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s;
+        }
+
+        .cause-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .stat-raised {
+            color: #22c55e;
+            font-weight: 600;
+        }
+
+        .stat-goal {
+            color: #aaa;
+        }
+
+        .donate-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 12px;
+            color: #fff;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .donate-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .donation-form {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 50px;
+            max-width: 700px;
+            margin: 0 auto 80px;
+        }
+
+        .donation-form h2 {
+            font-size: 32px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 14px;
+            color: #aaa;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .form-group select,
+        .form-group input {
+            width: 100%;
+            padding: 15px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            color: #fff;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group select:focus,
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .amount-options {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .amount-btn {
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            color: #fff;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .amount-btn:hover,
+        .amount-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-color: transparent;
+        }
+
+        .impact-section {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 60px;
+            text-align: center;
+        }
+
+        .impact-section h2 {
+            font-size: 36px;
+            margin-bottom: 50px;
+        }
+
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+        }
+
+        .impact-item {
+            text-align: center;
+        }
+
+        .impact-number {
+            font-size: 48px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .impact-label {
+            color: #aaa;
+            font-size: 16px;
+        }
+
+        footer {
+            background: #0a0a0a;
+            padding: 40px 50px 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 80px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+            color: #666;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 20px;
+            }
+            .hero h1 {
+                font-size: 36px;
+            }
+            .causes-grid {
+                grid-template-columns: 1fr;
+            }
+            .amount-options {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo" onclick="window.location.href='index.html'">theExchanger</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="rates.html">Rate List</a></li>
+            <li><a href="calculator.html">Calculator</a></li>
+            <li><a href="cards.html">Cards</a></li>
+            <li><a href="insurance.html">Insurance</a></li>
+            <li><a href="help.html">Help Center</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <div class="hero">
+            <h1>Make a Difference</h1>
+            <p>Support causes that matter. Your donations help create positive change in communities around the world through financial literacy and access.</p>
+        </div>
+
+        <div class="causes-section">
+            <h2>Active Campaigns</h2>
+            <div class="causes-grid">
+                <div class="cause-card">
+                    <div class="cause-image">📚</div>
+                    <div class="cause-content">
+                        <h3>Financial Education</h3>
+                        <p>Provide free financial literacy courses to underserved communities and help people learn about investing and wealth building.</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 75%"></div>
+                        </div>
+                        <div class="cause-stats">
+                            <span class="stat-raised">$75,000 raised</span>
+                            <span class="stat-goal">Goal: $100,000</span>
+                        </div>
+                        <button class="donate-btn" onclick="selectCause('Financial Education')">Donate Now</button>
+                    </div>
+                </div>
+
+                <div class="cause-card">
+                    <div class="cause-image">💡</div>
+                    <div class="cause-content">
+                        <h3>Tech for Good</h3>
+                        <p>Fund technology initiatives that bring financial services to remote and underbanked regions worldwide.</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 60%"></div>
+                        </div>
+                        <div class="cause-stats">
+                            <span class="stat-raised">$120,000 raised</span>
+                            <span class="stat-goal">Goal: $200,000</span>
+                        </div>
+                        <button class="donate-btn" onclick="selectCause('Tech for Good')">Donate Now</button>
+                    </div>
+                </div>
+
+                <div class="cause-card">
+                    <div class="cause-image">🌱</div>
+                    <div class="cause-content">
+                        <h3>Sustainable Finance</h3>
+                        <p>Support green initiatives and sustainable business practices in the financial technology sector.</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 40%"></div>
+                        </div>
+                        <div class="cause-stats">
+                            <span class="stat-raised">$40,000 raised</span>
+                            <span class="stat-goal">Goal: $100,000</span>
+                        </div>
+                        <button class="donate-btn" onclick="selectCause('Sustainable Finance')">Donate Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="donation-form">
+            <h2>Make Your Donation</h2>
+            <form onsubmit="handleDonation(event)">
+                <div class="form-group">
+                    <label>Select Cause</label>
+                    <select id="causeSelect" required>
+                        <option value="">Choose a cause</option>
+                        <option value="Financial Education">Financial Education</option>
+                        <option value="Tech for Good">Tech for Good</option>
+                        <option value="Sustainable Finance">Sustainable Finance</option>
+                        <option value="General Fund">General Fund</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Donation Amount</label>
+                    <div class="amount-options">
+                        <button type="button" class="amount-btn" onclick="selectAmount(10)">$10</button>
+                        <button type="button" class="amount-btn" onclick="selectAmount(50)">$50</button>
+                        <button type="button" class="amount-btn" onclick="selectAmount(100)">$100</button>
+                        <button type="button" class="amount-btn" onclick="selectAmount(250)">$250</button>
+                        <button type="button" class="amount-btn" onclick="selectAmount(500)">$500</button>
+                        <button type="button" class="amount-btn" onclick="selectAmount(1000)">$1000</button>
+                    </div>
+                    <input type="number" id="amountInput" placeholder="Or enter custom amount" min="1" step="0.01" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Your Name</label>
+                    <input type="text" required placeholder="Enter your name">
+                </div>
+
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" required placeholder="Enter your email">
+                </div>
+
+                <button type="submit" class="donate-btn" style="margin-top: 10px;">Complete Donation</button>
+            </form>
+        </div>
+
+        <div class="impact-section">
+            <h2>Our Impact</h2>
+            <div class="impact-grid">
+                <div class="impact-item">
+                    <div class="impact-number">$2.5M</div>
+                    <div class="impact-label">Total Donations</div>
+                </div>
+                <div class="impact-item">
+                    <div class="impact-number">15K+</div>
+                    <div class="impact-label">People Helped</div>
+                </div>
+                <div class="impact-item">
+                    <div class="impact-number">50+</div>
+                    <div class="impact-label">Projects Funded</div>
+                </div>
+                <div class="impact-item">
+                    <div class="impact-number">30</div>
+                    <div class="impact-label">Countries Reached</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2026 theExchanger. All rights reserved. | Tax ID: 12-3456789</p>
+        </div>
+    </footer>
+
+    <script>
+        function selectAmount(amount) {
+            document.getElementById('amountInput').value = amount;
+            document.querySelectorAll('.amount-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+
+        function selectCause(cause) {
+            document.getElementById('causeSelect').value = cause;
+            window.scrollTo({ top: document.querySelector('.donation-form').offsetTop - 100, behavior: 'smooth' });
+        }
+
+        function handleDonation(event) {
+            event.preventDefault();
+            const cause = document.getElementById('causeSelect').value;
+            const amount = document.getElementById('amountInput').value;
+            alert(`Thank you for your donation of $${amount} to ${cause}! You will receive a confirmation email shortly.`);
+            event.target.reset();
+        }
+    </script>
+</body>
+</html>

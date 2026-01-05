@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - theExchanger</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #000;
+            color: #fff;
+        }
+
+        .login-screen {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .login-box {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 50px;
+            max-width: 450px;
+            width: 100%;
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-text-fill-color: transparent;
+                -webkit-background-clip: text;
+
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .login-box h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #aaa;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 14px;
+            color: #aaa;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 15px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            color: #fff;
+            font-size: 16px;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 12px;
+            color: #fff;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .admin-panel {
+            display: none;
+        }
+
+        .header {
+            background: rgba(0, 0, 0, 0.95);
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logout-btn {
+            padding: 10px 25px;
+            background: rgba(239, 68, 68, 0.2);
+            border: 1px solid rgba(239, 68, 68, 0.5);
+            border-radius: 8px;
+            color: #ef4444;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .logout-btn:hover {
+            background: rgba(239, 68, 68, 0.3);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 40px auto;
+            padding: 0 50px;
+        }
+
+        .section {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+        }
+
+        .section h2 {
+            font-size: 28px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .rates-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .rates-table th,
+        .rates-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .rates-table th {
+            color: #aaa;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        .rates-table input {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 10px 15px;
+            color: #fff;
+            font-size: 14px;
+            width: 150px;
+        }
+
+        .rates-table input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .wallet-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 20px;
+        }
+
+        .wallet-item {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .wallet-item label {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 14px;
+            color: #aaa;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .wallet-item input {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 12px 15px;
+            color: #fff;
+            font-size: 14px;
+            font-family: monospace;
+        }
+
+        .wallet-item input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .save-btn {
+            padding: 15px 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 12px;
+            color: #fff;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s;
+            margin-top: 20px;
+        }
+
+        .save-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .success-message {
+            background: rgba(34, 197, 94, 0.1);
+            border: 1px solid rgba(34, 197, 94, 0.3);
+            border-radius: 10px;
+            padding: 15px 20px;
+            color: #22c55e;
+            margin-top: 20px;
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 20px;
+            }
+
+            .wallet-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="login-screen" id="loginScreen">
+        <div class="login-box">
+            <div class="logo">theExchanger</div>
+            <h2>Admin Login</h2>
+            <form onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="username" required placeholder="Enter admin username">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="password" required placeholder="Enter password">
+                </div>
+                <button type="submit" class="login-btn">Login</button>
+            </form>
+            <p style="color: #666; font-size: 12px; text-align: center; margin-top: 20px;">Default credentials: admin /
+                admin123</p>
+        </div>
+    </div>
+
+    <div class="admin-panel" id="adminPanel">
+        <div class="header">
+            <div class="logo">theExchanger Admin</div>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </div>
+
+        <div class="container">
+            <div class="section">
+                <h2>📊 Edit Asset Rates</h2>
+                <table class="rates-table">
+                    <thead>
+                        <tr>
+                            <th>Asset</th>
+                            <th>Symbol</th>
+                            <th>Current Rate (USD)</th>
+                            <th>Last Updated</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ratesTableBody">
+                        <tr>
+                            <td>Bitcoin</td>
+                            <td>BTC</td>
+                            <td><input type="number" value="45000" step="0.01" id="rate_BTC"></td>
+                            <td id="updated_BTC">-</td>
+                        </tr>
+                        <tr>
+                            <td>Ethereum</td>
+                            <td>ETH</td>
+                            <td><input type="number" value="2800" step="0.01" id="rate_ETH"></td>
+                            <td id="updated_ETH">-</td>
+                        </tr>
+                        <tr>
+                            <td>Cardano</td>
+                            <td>ADA</td>
+                            <td><input type="number" value="0.65" step="0.01" id="rate_ADA"></td>
+                            <td id="updated_ADA">-</td>
+                        </tr>
+                        <tr>
+                            <td>Ripple</td>
+                            <td>XRP</td>
+                            <td><input type="number" value="0.55" step="0.01" id="rate_XRP"></td>
+                            <td id="updated_XRP">-</td>
+                        </tr>
+                        <tr>
+                            <td>Apple Stock</td>
+                            <td>AAPL</td>
+                            <td><input type="number" value="185" step="0.01" id="rate_AAPL"></td>
+                            <td id="updated_AAPL">-</td>
+                        </tr>
+                        <tr>
+                            <td>Tesla Stock</td>
+                            <td>TSLA</td>
+                            <td><input type="number" value="245" step="0.01" id="rate_TSLA"></td>
+                            <td id="updated_TSLA">-</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <button class="save-btn" onclick="saveRates()">Save Rates</button>
+                <div class="success-message" id="ratesSuccess">✓ Rates updated successfully!</div>
+            </div>
+
+            <div class="section">
+                <h2>💳 Edit Wallet Addresses</h2>
+                <div class="wallet-grid">
+                    <div class="wallet-item">
+                        <label>Bitcoin (BTC) Address</label>
+                        <input type="text" id="wallet_BTC" value="bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh">
+                    </div>
+                    <div class="wallet-item">
+                        <label>Ethereum (ETH) Address</label>
+                        <input type="text" id="wallet_ETH" value="0x742d35Cc6634C0532925a3b844Bc9e7595f0bEb8">
+                    </div>
+                    <div class="wallet-item">
+                        <label>Cardano (ADA) Address</label>
+                        <input type="text" id="wallet_ADA" value="addr1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh">
+                    </div>
+                    <div class="wallet-item">
+                        <label>Ripple (XRP) Address</label>
+                        <input type="text" id="wallet_XRP" value="rN7n7otQDd6FczFgLdlqtyMVrn3NnrcVcs">
+                    </div>
+                    <div class="wallet-item">
+                        <label>Bank Account (Stocks)</label>
+                        <input type="text" id="wallet_STOCKS" value="Bank Transfer: Account #1234567890">
+                    </div>
+                </div>
+                <button class="save-btn" onclick="saveWallets()">Save Wallet Addresses</button>
+                <div class="success-message" id="walletsSuccess">✓ Wallet addresses updated successfully!</div>
+            </div>
+
+            <div class="section">
+                <h2>⚙️ System Settings</h2>
+                <div class="wallet-grid">
+                    <div class="wallet-item">
+                        <label>Support Email</label>
+                        <input type="email" id="supportEmail" value="support@theexchanger.com">
+                    </div>
+                    <div class="wallet-item">
+                        <label>Transaction Fee (%)</label>
+                        <input type="number" id="transactionFee" value="1.5" step="0.1" min="0" max="10">
+                    </div>
+                    <div class="wallet-item">
+                        <label>Minimum Trade Amount ($)</label>
+                        <input type="number" id="minTrade" value="10" step="1" min="1">
+                    </div>
+                    <div class="wallet-item">
+                        <label>Maximum Trade Amount ($)</label>
+                        <input type="number" id="maxTrade" value="100000" step="1000" min="100">
+                    </div>
+                </div>
+                <button class="save-btn" onclick="saveSettings()">Save Settings</button>
+                <div class="success-message" id="settingsSuccess">✓ Settings updated successfully!</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function handleLogin(event) {
+            event.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+
+            // Simple authentication (in production, use proper backend authentication)
+            if (username === 'admin' && password === 'admin123') {
+                document.getElementById('loginScreen').style.display = 'none';
+                document.getElementById('adminPanel').style.display = 'block';
+                loadData();
+            } else {
+                alert('Invalid credentials. Use admin / admin123');
+            }
+        }
+
+        function logout() {
+            document.getElementById('loginScreen').style.display = 'flex';
+            document.getElementById('adminPanel').style.display = 'none';
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+        }
+
+        function loadData() {
+            // In production, load from database
+            const savedRates = JSON.parse(localStorage.getItem('rates') || '{}');
+            const savedWallets = JSON.parse(localStorage.getItem('wallets') || '{}');
+            const savedSettings = JSON.parse(localStorage.getItem('settings') || '{}');
+
+            // Load rates
+            Object.keys(savedRates).forEach(symbol => {
+                const input = document.getElementById(`rate_${symbol}`);
+                if (input) input.value = savedRates[symbol];
+            });
+
+            // Load wallets
+            Object.keys(savedWallets).forEach(asset => {
+                const input = document.getElementById(`wallet_${asset}`);
+                if (input) input.value = savedWallets[asset];
+            });
+
+            // Load settings
+            if (savedSettings.supportEmail) document.getElementById('supportEmail').value = savedSettings.supportEmail;
+            if (savedSettings.transactionFee) document.getElementById('transactionFee').value = savedSettings.transactionFee;
+            if (savedSettings.minTrade) document.getElementById('minTrade').value = savedSettings.minTrade;
+            if (savedSettings.maxTrade) document.getElementById('maxTrade').value = savedSettings.maxTrade;
+        }
+
+        function saveRates() {
+            const rates = {};
+            const symbols = ['BTC', 'ETH', 'ADA', 'XRP', 'AAPL', 'TSLA'];
+
+            symbols.forEach(symbol => {
+                const input = document.getElementById(`rate_${symbol}`);
+                rates[symbol] = parseFloat(input.value);
+
+                // Update timestamp
+                const now = new Date().toLocaleString();
+                document.getElementById(`updated_${symbol}`).textContent = now;
+            });
+
+            // In production, send to backend API
+            localStorage.setItem('rates', JSON.stringify(rates));
+
+            showSuccess('ratesSuccess');
+        }
+
+        function saveWallets() {
+            const wallets = {
+                BTC: document.getElementById('wallet_BTC').value,
+                ETH: document.getElementById('wallet_ETH').value,
+                ADA: document.getElementById('wallet_ADA').value,
+                XRP: document.getElementById('wallet_XRP').value,
+                STOCKS: document.getElementById('wallet_STOCKS').value
+            };
+
+            // In production, send to backend API
+            localStorage.setItem('wallets', JSON.stringify(wallets));
+
+            showSuccess('walletsSuccess');
+        }
+
+        function saveSettings() {
+            const settings = {
+                supportEmail: document.getElementById('supportEmail').value,
+                transactionFee: parseFloat(document.getElementById('transactionFee').value),
+                minTrade: parseFloat(document.getElementById('minTrade').value),
+                maxTrade: parseFloat(document.getElementById('maxTrade').value)
+            };
+
+            // In production, send to backend API
+            localStorage.setItem('settings', JSON.stringify(settings));
+
+            showSuccess('settingsSuccess');
+        }
+
+        function showSuccess(elementId) {
+            const element = document.getElementById(elementId);
+            element.style.display = 'block';
+            setTimeout(() => {
+                element.style.display = 'none';
+            }, 3000);
+        }
+    </script>
+</body>
+
+</html>

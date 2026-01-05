@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help Center - theExchanger</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <nav>
+        <div class="logo" onclick="window.location.href='index.html'">theExchanger</div>
+
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="rates.html">Rate List</a></li>
+            <li><a href="calculator.html">Calculator</a></li>
+            <li><a href="cards.html">Cards</a></li>
+            <li><a href="insurance.html">Insurance</a></li>
+            <li><a href="help.html">Help Center</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li class="mobile-cta">
+                <button class="cta-button" onclick="window.location.href='calculator.html'">Get Started</button>
+            </li>
+        </ul>
+
+        <div class="nav-right">
+            <div class="theme-toggle" id="themeToggle">
+                <div class="theme-slider">🌙</div>
+            </div>
+            <button class="cta-button" onclick="window.location.href='calculator.html'">Get Started</button>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="page-header">
+            <h1>Help Center</h1>
+            <p>Get the support you need, when you need it</p>
+        </div>
+
+        <div
+            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-bottom: 80px;">
+            <div class="card" style="text-align: center; cursor: pointer;"
+                onclick="window.location.href='#getting-started'">
+                <div
+                    style="width: 80px; height: 80px; margin: 0 auto 20px; background: linear-gradient(135deg, var(--gradient-start) 0%, var(--gradient-end) 100%); border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 40px;">
+                    🚀</div>
+                <h3 style="font-size: 24px; margin-bottom: 15px;">Getting Started</h3>
+                <p style="color: var(--text-secondary); line-height: 1.6;">Learn the basics of using theExchanger and
+                    set up your account</p>
+            </div>
+
+            <div class="card" style="text-align: center; cursor: pointer;" onclick="window.location.href='#trading'">
+                <div
+                    style="width: 80px; height: 80px; margin: 0 auto 20px; background: linear-gradient(135deg, var(--gradient-start) 0%, var(--gradient-end) 100%); border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 40px;">
+                    📈</div>
+                <h3 style="font-size: 24px; margin-bottom: 15px;">Trading Guide</h3>
+                <p style="color: var(--text-secondary); line-height: 1.6;">Master trading strategies and understand
+                    market dynamics</p>
+            </div>
+
+            <div class="card" style="text-align: center; cursor: pointer;" onclick="window.location.href='#security'">
+                <div
+                    style="width: 80px; height: 80px; margin: 0 auto 20px; background: linear-gradient(135deg, var(--gradient-start) 0%, var(--gradient-end) 100%); border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 40px;">
+                    🔒</div>
+                <h3 style="font-size: 24px; margin-bottom: 15px;">Security</h3>
+                <p style="color: var(--text-secondary); line-height: 1.6;">Protect your account and assets with our
+                    security features</p>
+            </div>
+
+            <div class="card" style="text-align: center; cursor: pointer;" onclick="window.location.href='#payments'">
+                <div
+                    style="width: 80px; height: 80px; margin: 0 auto 20px; background: linear-gradient(135deg, var(--gradient-start) 0%, var(--gradient-end) 100%); border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 40px;">
+                    💳</div>
+                <h3 style="font-size: 24px; margin-bottom: 15px;">Payments & Withdrawals</h3>
+                <p style="color: var(--text-secondary); line-height: 1.6;">Manage deposits, withdrawals, and payment
+                    methods</p>
+            </div>
+
+            <div class="card" style="text-align: center; cursor: pointer;" onclick="window.location.href='cards.html'">
+                <div
+                    style="width: 80px; height: 80px; margin: 0 auto 20px; background: linear-gradient(135deg, var(--gradient-start) 0%, var(--gradient-end) 100%); border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 40px;">
+                    💳</div>
+                <h3 style="font-size: 24px; margin-bottom: 15px;">Cards</h3>
+                <p style="color: var(--text-secondary); line-height: 1.6;">Everything about our debit and credit card
+                    offerings</p>
+            </div>
+
+            <div class="card" style="text-align: center; cursor: pointer;"
+                onclick="window.location.href='insurance.html'">
+                <div
+                    style="width: 80px; height: 80px; margin: 0 auto 20px; background: linear-gradient(135deg, var(--gradient-start) 0%, var(--gradient-end) 100%); border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 40px;">
+                    🛡️</div>
+                <h3 style="font-size: 24px; margin-bottom: 15px;">Insurance</h3>
+                <p style="color: var(--text-secondary); line-height: 1.6;">Learn about our insurance coverage and
+                    protection plans</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2 style="font-size: 32px; margin-bottom: 30px; text-align: center;">Popular Articles</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+                <div
+                    style="background: var(--input-bg); border: 1px solid var(--border-color); border-radius: 12px; padding: 20px; transition: background 0.3s; cursor: pointer;">
+                    <h4 style="font-size: 16px; margin-bottom: 8px; color: var(--gradient-start);">How to verify your
+                        account</h4>
+                    <p style="color: var(--text-secondary); font-size: 14px; line-height: 1.5;">Step-by-step guide to
+                        complete KYC verification</p>
+                </div>
+                <div
+                    style="background: var(--input-bg); border: 1px solid var(--border-color); border-radius: 12px; padding: 20px; transition: background 0.3s; cursor: pointer;">
+                    <h4 style="font-size: 16px; margin-bottom: 8px; color: var(--gradient-start);">Making your first
+                        trade</h4>
+                    <p style="color: var(--text-secondary); font-size: 14px; line-height: 1.5;">Learn how to buy and
+                        sell cryptocurrencies</p>
+                </div>
+                <div
+                    style="background: var(--input-bg); border: 1px solid var(--border-color); border-radius: 12px; padding: 20px; transition: background 0.3s; cursor: pointer;">
+                    <h4 style="font-size: 16px; margin-bottom: 8px; color: var(--gradient-start);">Setting up 2FA</h4>
+                    <p style="color: var(--text-secondary); font-size: 14px; line-height: 1.5;">Secure your account with
+                        two-factor authentication</p>
+                </div>
+                <div
+                    style="background: var(--input-bg); border: 1px solid var(--border-color); border-radius: 12px; padding: 20px; transition: background 0.3s; cursor: pointer;">
+                    <h4 style="font-size: 16px; margin-bottom: 8px; color: var(--gradient-start);">Understanding fees
+                    </h4>
+                    <p style="color: var(--text-secondary); font-size: 14px; line-height: 1.5;">Complete breakdown of
+                        trading and withdrawal fees</p>
+                </div>
+                <div
+                    style="background: var(--input-bg); border: 1px solid var(--border-color); border-radius: 12px; padding: 20px; transition: background 0.3s; cursor: pointer;">
+                    <h4 style="font-size: 16px; margin-bottom: 8px; color: var(--gradient-start);">Deposit methods</h4>
+                    <p style="color: var(--text-secondary); font-size: 14px; line-height: 1.5;">All available ways to
+                        fund your account</p>
+                </div>
+                <div
+                    style="background: var(--input-bg); border: 1px solid var(--border-color); border-radius: 12px; padding: 20px; transition: background 0.3s; cursor: pointer;">
+                    <h4 style="font-size: 16px; margin-bottom: 8px; color: var(--gradient-start);">Withdrawal process
+                    </h4>
+                    <p style="color: var(--text-secondary); font-size: 14px; line-height: 1.5;">How to withdraw funds to
+                        your bank or wallet</p>
+                </div>
+                <div
+                    style="background: var(--input-bg); border: 1px solid var(--border-color); border-radius: 12px; padding: 20px; transition: background 0.3s; cursor: pointer;">
+                    <h4 style="font-size: 16px; margin-bottom: 8px; color: var(--gradient-start);">Card benefits</h4>
+                    <p style="color: var(--text-secondary); font-size: 14px; line-height: 1.5;">Explore all card tiers
+                        and their advantages</p>
+                </div>
+                <div
+                    style="background: var(--input-bg); border: 1px solid var(--border-color); border-radius: 12px; padding: 20px; transition: background 0.3s; cursor: pointer;">
+                    <h4 style="font-size: 16px; margin-bottom: 8px; color: var(--gradient-start);">Insurance claims</h4>
+                    <p style="color: var(--text-secondary); font-size: 14px; line-height: 1.5;">How to file and track
+                        insurance claims</p>
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align: center; padding: 60px 0;">
+            <h2 style="font-size: 36px; margin-bottom: 40px;">Contact Support</h2>
+            <div
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; max-width: 1000px; margin: 0 auto;">
+                <div class="card">
+                    <div style="font-size: 48px; margin-bottom: 15px;">💬</div>
+                    <h3 style="font-size: 20px; margin-bottom: 10px;">Live Chat</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 15px; font-size: 14px;">Chat with our support
+                        team in real-time</p>
+                    <button class="btn-primary">Start Chat</button>
+                </div>
+
+                <div class="card">
+                    <div style="font-size: 48px; margin-bottom: 15px;">📧</div>
+                    <h3 style="font-size: 20px; margin-bottom: 10px;">Email Support</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 15px; font-size: 14px;">Get help via email
+                        within 24 hours</p>
+                    <button class="btn-primary" onclick="window.location.href='contact.html'">Send Email</button>
+                </div>
+
+                <div class="card">
+                    <div style="font-size: 48px; margin-bottom: 15px;">📞</div>
+                    <h3 style="font-size: 20px; margin-bottom: 10px;">Phone Support</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 15px; font-size: 14px;">Call us for urgent
+                        issues 24/7</p>
+                    <button class="btn-primary">Call Now</button>
+                </div>
+
+                <div class="card">
+                    <div style="font-size: 48px; margin-bottom: 15px;">❓</div>
+                    <h3 style="font-size: 20px; margin-bottom: 10px;">FAQ</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 15px; font-size: 14px;">Browse frequently
+                        asked questions</p>
+                    <button class="btn-primary" onclick="window.location.href='faq.html'">View FAQ</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>theExchanger</h3>
+                <p>Your trusted platform for cryptocurrency and stock trading.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Products</h3>
+                <ul>
+                    <li><a href="rates.html">Rate List</a></li>
+                    <li><a href="calculator.html">Calculator</a></li>
+                    <li><a href="cards.html">Cards</a></li>
+                    <li><a href="insurance.html">Insurance</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Company</h3>
+                <ul>
+                    <li><a href="testimonials.html">Testimonials</a></li>
+                    <li><a href="donations.html">Donations</a></li>
+                    <li><a href="faq.html">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Support</h3>
+                <ul>
+                    <li><a href="help.html">Help Center</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 theExchanger. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rate List - theExchanger</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/rates.css">
+</head>
+
+<body>
+    <nav>
+        <div class="logo" onclick="window.location.href='index.html'">theExchanger</div>
+
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="rates.html">Rate List</a></li>
+            <li><a href="calculator.html">Calculator</a></li>
+            <li><a href="cards.html">Cards</a></li>
+            <li><a href="insurance.html">Insurance</a></li>
+            <li><a href="help.html">Help Center</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li class="mobile-cta">
+                <button class="cta-button" onclick="window.location.href='calculator.html'">Get Started</button>
+            </li>
+        </ul>
+
+        <div class="nav-right">
+            <div class="theme-toggle" id="themeToggle">
+                <div class="theme-slider">🌙</div>
+            </div>
+            <button class="cta-button" onclick="window.location.href='calculator.html'">Get Started</button>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="page-header">
+            <h1>Live Rate List</h1>
+            <p>Real-time prices for all available assets</p>
+        </div>
+
+        <div class="filter-section">
+            <button class="filter-btn active" onclick="filterAssets('all')">All Assets</button>
+            <button class="filter-btn" onclick="filterAssets('crypto')">Cryptocurrencies</button>
+            <button class="filter-btn" onclick="filterAssets('stocks')">Stocks</button>
+        </div>
+
+        <div class="rates-table">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Asset</th>
+                        <th>Price (USD)</th>
+                        <th>24h Change</th>
+                        <th>24h High</th>
+                        <th>24h Low</th>
+                        <th>Market Cap</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="ratesTableBody">
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>theExchanger</h3>
+                <p>Your trusted platform for cryptocurrency and stock trading.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Products</h3>
+                <ul>
+                    <li><a href="rates.html">Rate List</a></li>
+                    <li><a href="calculator.html">Calculator</a></li>
+                    <li><a href="cards.html">Cards</a></li>
+                    <li><a href="insurance.html">Insurance</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Company</h3>
+                <ul>
+                    <li><a href="testimonials.html">Testimonials</a></li>
+                    <li><a href="donations.html">Donations</a></li>
+                    <li><a href="faq.html">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Support</h3>
+                <ul>
+                    <li><a href="help.html">Help Center</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 theExchanger. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/rates.js"></script>
+</body>
+
+</html>

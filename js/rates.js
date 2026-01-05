@@ -1,10 +1,10 @@
 // Rates page JavaScript
 
 const assetsData = [
-    { name: 'Bitcoin', symbol: 'BTC', icon: '₿', type: 'crypto', price: 45000, change: 2.5, high: 47000, low: 43500, marketCap: 850000000000 },
-    { name: 'Ethereum', symbol: 'ETH', icon: 'Ξ', type: 'crypto', price: 2800, change: 1.8, high: 2900, low: 2750, marketCap: 340000000000 },
-    { name: 'Cardano', symbol: 'ADA', icon: '₳', type: 'crypto', price: 0.65, change: -1.2, high: 0.68, low: 0.63, marketCap: 23000000000 },
-    { name: 'Ripple', symbol: 'XRP', icon: '✕', type: 'crypto', price: 0.55, change: 3.4, high: 0.58, low: 0.52, marketCap: 29000000000 },
+    { name: 'Bitcoin', symbol: 'BTC', icon: '₿', type: 'crypto', price: 92280, change: 2.5, high: 95000, low: 87500, marketCap: 143900000000 },
+    { name: 'Ethereum', symbol: 'ETH', icon: 'Ξ', type: 'crypto', price: 3100, change: 1.8, high: 2900, low: 2750, marketCap: 340000000000 },
+    { name: 'Cardano', symbol: 'ADA', icon: '₳', type: 'crypto', price: 1.65, change: -1.2, high: 0.68, low: 0.63, marketCap: 23000000000 },
+    { name: 'Ripple', symbol: 'XRP', icon: '✕', type: 'crypto', price: 30.55, change: 3.4, high: 0.58, low: 0.52, marketCap: 29000000000 },
     { name: 'Solana', symbol: 'SOL', icon: '◎', type: 'crypto', price: 98, change: 5.6, high: 102, low: 92, marketCap: 43000000000 },
     { name: 'Dogecoin', symbol: 'DOGE', icon: 'Ð', type: 'crypto', price: 0.08, change: -2.1, high: 0.085, low: 0.078, marketCap: 11000000000 },
     { name: 'Apple', symbol: 'AAPL', icon: '🍎', type: 'stock', price: 185, change: 0.8, high: 187, low: 183, marketCap: 2900000000000 },

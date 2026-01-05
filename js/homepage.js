@@ -15,10 +15,10 @@ const marketData = {};
 // Initialize market data
 function initializeMarketData() {
     assets.forEach(asset => {
-        const basePrice = asset.symbol === 'BTC' ? 45000 :
-                        asset.symbol === 'ETH' ? 2800 :
-                        asset.symbol === 'ADA' ? 0.65 :
-                        asset.symbol === 'XRP' ? 0.55 :
+        const basePrice = asset.symbol === 'BTC' ? 92200 :
+                        asset.symbol === 'ETH' ? 3160 :
+                        asset.symbol === 'ADA' ? 2.65 :
+                        asset.symbol === 'XRP' ? 2.10 :
                         asset.symbol === 'AAPL' ? 185 : 245;
         
         marketData[asset.symbol] = {
@@ -88,7 +88,7 @@ function updateMetrics() {
 
 function simulatePriceUpdate() {
     Object.keys(marketData).forEach(symbol => {
-        const change = (Math.random() - 0.5) * 0.5;
+        const change = (Math.random() - 0.5) * 0.8;
         marketData[symbol].price *= (1 + change / 100);
         marketData[symbol].change24h = (Math.random() - 0.5) * 10;
         marketData[symbol].high24h = Math.max(marketData[symbol].high24h, marketData[symbol].price);

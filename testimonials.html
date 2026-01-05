@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Testimonials - theExchanger</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #000;
+            color: #fff;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            cursor: pointer;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #667eea;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 120px auto 50px;
+            padding: 0 50px;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .page-header h1 {
+            font-size: 48px;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .page-header p {
+            font-size: 18px;
+            color: #aaa;
+        }
+
+        .stats-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 80px;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+        }
+
+        .stat-number {
+            font-size: 48px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            color: #aaa;
+            font-size: 16px;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 80px;
+        }
+
+        .testimonial-card {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 35px;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(102, 126, 234, 0.5);
+        }
+
+        .testimonial-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .testimonial-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .testimonial-info h3 {
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+
+        .testimonial-role {
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        .rating {
+            color: #ffc107;
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+        .testimonial-text {
+            color: #ddd;
+            line-height: 1.8;
+            font-size: 15px;
+        }
+
+        .video-section {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 60px;
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .video-section h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        .video-section p {
+            color: #aaa;
+            margin-bottom: 40px;
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .video-thumbnail {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 200px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .video-thumbnail:hover {
+            transform: scale(1.05);
+        }
+
+        .play-button {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 70px;
+            height: 70px;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+        }
+
+        .video-info {
+            padding: 15px 0;
+            text-align: left;
+        }
+
+        .video-info h4 {
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .video-info p {
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        footer {
+            background: #0a0a0a;
+            padding: 40px 50px 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+            color: #666;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 20px;
+            }
+
+            .page-header h1 {
+                font-size: 36px;
+            }
+
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <div class="logo" onclick="window.location.href='index.html'">theExchanger</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="rates.html">Rate List</a></li>
+            <li><a href="calculator.html">Calculator</a></li>
+            <li><a href="cards.html">Cards</a></li>
+            <li><a href="insurance.html">Insurance</a></li>
+            <li><a href="help.html">Help Center</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <div class="page-header">
+            <h1>What Our Clients Say</h1>
+            <p>Real stories from real traders who trust theExchanger</p>
+        </div>
+
+        <div class="stats-section">
+            <div class="stat-card">
+                <div class="stat-number">50K+</div>
+                <div class="stat-label">Active Users</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">4.9</div>
+                <div class="stat-label">Average Rating</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">$2B+</div>
+                <div class="stat-label">Trading Volume</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">150+</div>
+                <div class="stat-label">Countries</div>
+            </div>
+        </div>
+
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="testimonial-header">
+                    <div class="testimonial-avatar">SM</div>
+                    <div class="testimonial-info">
+                        <h3>Sarah Mitchell</h3>
+                        <div class="testimonial-role">Professional Trader</div>
+                    </div>
+                </div>
+                <div class="rating">⭐⭐⭐⭐⭐</div>
+                <p class="testimonial-text">"theExchanger has transformed my trading experience. The platform is
+                    intuitive, fees are transparent, and customer support is exceptional. I've been trading for 5 years
+                    and this is by far the best platform I've used."</p>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="testimonial-header">
+                    <div class="testimonial-avatar">JC</div>
+                    <div class="testimonial-info">
+                        <h3>James Chen</h3>
+                        <div class="testimonial-role">Crypto Investor</div>
+                    </div>
+                </div>
+                <div class="rating">⭐⭐⭐⭐⭐</div>
+                <p class="testimonial-text">"Security was my biggest concern when choosing a platform. theExchanger's
+                    insurance coverage and robust security features gave me the confidence to invest significantly.
+                    Haven't looked back since."</p>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="testimonial-header">
+                    <div class="testimonial-avatar">ER</div>
+                    <div class="testimonial-info">
+                        <h3>Emily Rodriguez</h3>
+                        <div class="testimonial-role">Day Trader</div>
+                    </div>
+                </div>
+                <div class="rating">⭐⭐⭐⭐⭐</div>
+                <p class="testimonial-text">"The real-time data and lightning-fast execution have been game-changers for
+                    my day trading strategy. The mobile app is fantastic too. I can trade on the go without any hassle."
+                </p>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="testimonial-header">
+                    <div class="testimonial-avatar">MP</div>
+                    <div class="testimonial-info">
+                        <h3>Marcus Patel</h3>
+                        <div class="testimonial-role">Investment Manager</div>
+                    </div>
+                </div>
+                <div class="rating">⭐⭐⭐⭐⭐</div>
+                <p class="testimonial-text">"Managing my clients' portfolios requires precision and reliability.
+                    theExchanger delivers both. The professional-grade tools and analytics are exactly what I need."</p>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="testimonial-header">
+                    <div class="testimonial-avatar">LT</div>
+                    <div class="testimonial-info">
+                        <h3>Lisa Thompson</h3>
+                        <div class="testimonial-role">First-time Investor</div>
+                    </div>
+                </div>
+                <div class="rating">⭐⭐⭐⭐⭐</div>
+                <p class="testimonial-text">"As a beginner, I was intimidated by crypto trading. theExchanger's
+                    educational resources and responsive support team made it easy to get started. Now I'm trading
+                    confidently!"</p>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="testimonial-header">
+                    <div class="testimonial-avatar">DK</div>
+                    <div class="testimonial-info">
+                        <h3>David Kim</h3>
+                        <div class="testimonial-role">Software Engineer</div>
+                    </div>
+                </div>
+                <div class="rating">⭐⭐⭐⭐⭐</div>
+                <p class="testimonial-text">"The API integration is superb. I've built custom trading bots that work
+                    seamlessly with the platform. Technical documentation is thorough and well-maintained."</p>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="testimonial-header">
+                    <div class="testimonial-avatar">AJ</div>
+                    <div class="testimonial-info">
+                        <h3>Amanda Johnson</h3>
+                        <div class="testimonial-role">Business Owner</div>
+                    </div>
+                </div>
+                <div class="rating">⭐⭐⭐⭐⭐</div>
+                <p class="testimonial-text">"I use theExchanger for both personal investments and business transactions.
+                    The card benefits are incredible, and the insurance gives me peace of mind for larger trades."</p>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="testimonial-header">
+                    <div class="testimonial-avatar">RB</div>
+                    <div class="testimonial-info">
+                        <h3>Robert Brown</h3>
+                        <div class="testimonial-role">Retired Investor</div>
+                    </div>
+                </div>
+                <div class="rating">⭐⭐⭐⭐⭐</div>
+                <p class="testimonial-text">"At 65, I thought crypto was too complicated for me. theExchanger proved me
+                    wrong. The interface is user-friendly, and support is always there when I need help."</p>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="testimonial-header">
+                    <div class="testimonial-avatar">NK</div>
+                    <div class="testimonial-info">
+                        <h3>Nina Kumar</h3>
+                        <div class="testimonial-role">Financial Analyst</div>
+                    </div>
+                </div>
+                <div class="rating">⭐⭐⭐⭐⭐</div>
+                <p class="testimonial-text">"The analytics tools are professional-grade. I can perform deep market
+                    analysis and make informed decisions. The platform rarely experiences downtime, which is crucial for
+                    my work."</p>
+            </div>
+        </div>
+
+        <div class="video-section">
+            <h2>Video Testimonials</h2>
+            <p>Watch our clients share their success stories</p>
+            <div class="video-grid">
+                <div>
+                    <div class="video-thumbnail">
+                        <div class="play-button">▶</div>
+                    </div>
+                    <div class="video-info">
+                        <h4>How I Made $50K Trading Crypto</h4>
+                        <p>Michael Stevens • 5:42</p>
+                    </div>
+                </div>
+                <div>
+                    <div class="video-thumbnail">
+                        <div class="play-button">▶</div>
+                    </div>
+                    <div class="video-info">
+                        <h4>From Beginner to Pro Trader</h4>
+                        <p>Jessica Lee • 8:15</p>
+                    </div>
+                </div>
+                <div>
+                    <div class="video-thumbnail">
+                        <div class="play-button">▶</div>
+                    </div>
+                    <div class="video-info">
+                        <h4>Why I Switched to theExchanger</h4>
+                        <p>Thomas Wright • 4:30</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2026 theExchanger. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+
+</html>

@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ - theExchanger</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #000;
+            color: #fff;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-text-fill-color: transparent;
+            cursor: pointer;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #667eea;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 120px auto 50px;
+            padding: 0 50px;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .page-header h1 {
+            font-size: 48px;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-text-fill-color: transparent;
+        }
+
+        .page-header p {
+            font-size: 18px;
+            color: #aaa;
+        }
+
+        .search-box {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 40px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 15px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            color: #fff;
+            font-size: 16px;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .faq-categories {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+            justify-content: center;
+        }
+
+        .category-btn {
+            padding: 10px 25px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            color: #fff;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .category-btn:hover,
+        .category-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-color: transparent;
+        }
+
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .faq-item {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: border-color 0.3s;
+        }
+
+        .faq-item.active {
+            border-color: rgba(102, 126, 234, 0.5);
+        }
+
+        .faq-question {
+            padding: 25px 30px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 18px;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .faq-question:hover {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .faq-icon {
+            font-size: 24px;
+            transition: transform 0.3s;
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out, padding 0.3s ease-out;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+            padding: 0 30px 25px;
+        }
+
+        .faq-answer p {
+            color: #aaa;
+            line-height: 1.8;
+        }
+
+        footer {
+            background: #0a0a0a;
+            padding: 40px 50px 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 80px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+            color: #666;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 20px;
+            }
+
+            .page-header h1 {
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <div class="logo" onclick="window.location.href='index.html'">theExchanger</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="rates.html">Rate List</a></li>
+            <li><a href="calculator.html">Calculator</a></li>
+            <li><a href="cards.html">Cards</a></li>
+            <li><a href="insurance.html">Insurance</a></li>
+            <li><a href="help.html">Help Center</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <div class="page-header">
+            <h1>Frequently Asked Questions</h1>
+            <p>Find answers to common questions about theExchanger</p>
+        </div>
+
+        <div class="search-box">
+            <input type="text" placeholder="🔍 Search for answers..." onkeyup="searchFAQ(event)">
+        </div>
+
+        <div class="faq-categories">
+            <button class="category-btn active" onclick="filterCategory('all')">All</button>
+            <button class="category-btn" onclick="filterCategory('general')">General</button>
+            <button class="category-btn" onclick="filterCategory('trading')">Trading</button>
+            <button class="category-btn" onclick="filterCategory('security')">Security</button>
+            <button class="category-btn" onclick="filterCategory('payments')">Payments</button>
+        </div>
+
+        <div class="faq-list" id="faqList"></div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2026 theExchanger. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        const faqs = [
+            {
+                category: 'general',
+                question: 'What is theExchanger?',
+                answer: 'theExchanger is a modern financial platform that allows you to trade cryptocurrencies and stocks with competitive rates, secure transactions, and comprehensive insurance coverage.'
+            },
+            {
+                category: 'general',
+                question: 'How do I create an account?',
+                answer: 'Click on the "Get Started" button on the homepage, fill in your personal information, verify your email address, and complete the KYC (Know Your Customer) process. Account creation typically takes 5-10 minutes.'
+            },
+            {
+                category: 'trading',
+                question: 'What assets can I trade?',
+                answer: 'You can trade major cryptocurrencies like Bitcoin, Ethereum, Cardano, Ripple, Solana, and major stocks like Apple, Tesla, Microsoft, and Amazon. We continuously add new assets based on user demand.'
+            },
+            {
+                category: 'trading',
+                question: 'What are the trading fees?',
+                answer: 'Trading fees vary based on your account tier. Standard accounts have a 1% fee, Gold accounts 0.5%, and Platinum accounts 0.25%. There are no hidden fees, and you can see the exact fee before confirming any trade.'
+            },
+            {
+                category: 'trading',
+                question: 'What are the minimum and maximum trade amounts?',
+                answer: 'The minimum trade amount is $10, and there is no maximum limit. However, large trades over $100,000 may require additional verification for security purposes.'
+            },
+            {
+                category: 'security',
+                question: 'How secure is my account?',
+                answer: 'We use bank-level encryption, two-factor authentication (2FA), and cold storage for crypto assets. Your funds are insured, and we conduct regular security audits by third-party experts.'
+            },
+            {
+                category: 'security',
+                question: 'What should I do if I suspect unauthorized access?',
+                answer: 'Immediately contact our 24/7 support team, change your password, and enable 2FA if not already active. Our security team will investigate and freeze any suspicious transactions.'
+            },
+            {
+                category: 'payments',
+                question: 'What payment methods do you accept?',
+                answer: 'We accept bank transfers, credit/debit cards, PayPal, and cryptocurrency deposits. Payment processing times vary: cards are instant, bank transfers take 1-3 business days.'
+            },
+            {
+                category: 'payments',
+                question: 'How long do withdrawals take?',
+                answer: 'Cryptocurrency withdrawals are processed within 30 minutes to 2 hours. Bank withdrawals take 1-3 business days. Card withdrawals take 3-5 business days depending on your card issuer.'
+            },
+            {
+                category: 'payments',
+                question: 'Are there withdrawal limits?',
+                answer: 'Daily withdrawal limits depend on your account verification level. Basic accounts: $5,000/day, Verified accounts: $50,000/day, Premium accounts: $500,000/day. Limits reset at midnight UTC.'
+            },
+            {
+                category: 'general',
+                question: 'Is theExchanger available in my country?',
+                answer: 'theExchanger is available in over 150 countries. Due to regulatory requirements, we do not currently operate in a few jurisdictions. Check our supported countries list during registration.'
+            },
+            {
+                category: 'security',
+                question: 'Do you offer insurance on my assets?',
+                answer: 'Yes! We offer three insurance tiers: Basic ($50K coverage), Premium ($250K coverage), and Enterprise ($1M coverage). Insurance covers theft, fraud, and unauthorized access.'
+            }
+        ];
+
+        let currentCategory = 'all';
+
+        function renderFAQs(faqsToRender = faqs) {
+            const faqList = document.getElementById('faqList');
+            faqList.innerHTML = '';
+
+            const filteredFAQs = currentCategory === 'all'
+                ? faqsToRender
+                : faqsToRender.filter(f => f.category === currentCategory);
+
+            filteredFAQs.forEach((faq, index) => {
+                const faqItem = document.createElement('div');
+                faqItem.className = 'faq-item';
+                faqItem.innerHTML = `
+                    <div class="faq-question" onclick="toggleFAQ(${index})">
+                        <span>${faq.question}</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>${faq.answer}</p>
+                    </div>
+                `;
+                faqList.appendChild(faqItem);
+            });
+        }
+
+        function toggleFAQ(index) {
+            const faqItems = document.querySelectorAll('.faq-item');
+            faqItems[index].classList.toggle('active');
+        }
+
+        function filterCategory(category) {
+            currentCategory = category;
+
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            renderFAQs();
+        }
+
+        function searchFAQ(event) {
+            const searchTerm = event.target.value.toLowerCase();
+            if (searchTerm === '') {
+                renderFAQs();
+                return;
+            }
+
+            const filtered = faqs.filter(faq =>
+                faq.question.toLowerCase().includes(searchTerm) ||
+                faq.answer.toLowerCase().includes(searchTerm)
+            );
+            renderFAQs(filtered);
+        }
+
+        renderFAQs();
+    </script>
+</body>
+
+</html>
